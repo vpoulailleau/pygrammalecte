@@ -61,3 +61,24 @@ def test_file_path_as_a_string(tmp_path):
     tmp_file.write_text(_content, encoding="utf-8")
 
     assert_messages(grammalecte_file(str(tmp_file)))
+
+
+def test_issue_10_text_with_newline_does_not_crash():
+    # Regression test for issue #10: a text containing "\n" (several
+    # paragraphs, some without any error) made Grammalecte return empty
+    # strings for the clean paragraphs; joined with ",\n" these produced
+    # invalid JSON (a trailing comma) and raised a JSONDecodeError.
+    text = "Je suis un texte avec une erreure \nEt un deuxième texte"
+    messages = list(grammalecte_text(text))
+    spelling_words = [
+        m.word for m in messages if isinstance(m, GrammalecteSpellingMessage)
+    ]
+    assert "erreure" in spelling_words
+
+
+def test_text_without_any_error_returns_no_message():
+    # A text without any error makes every paragraph "empty" on the
+    # Grammalecte side (bEmptyIfNoErrors=True); the joined result must be
+    # valid (empty) JSON rather than raise a JSONDecodeError.
+    text = "Le ciel est bleu.\nLe chien aboie.\n"
+    assert list(grammalecte_text(text)) == []
