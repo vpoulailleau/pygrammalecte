@@ -172,7 +172,10 @@ def _run_grammalecte(filepath: str) -> str:
             lLineSet=lLineSet,
         )
         warnings_list.append(sText)
-    warnings = ",\n".join(warnings_list)
+    # Grammalecte renvoie une chaîne vide pour chaque paragraphe sans erreur
+    # (bEmptyIfNoErrors=True). Les joindre telles quelles produirait un JSON
+    # invalide (éléments vides / virgules en double). On les écarte.
+    warnings = ",\n".join(s for s in warnings_list if s.strip())
     result = f'{{"data": [\n{warnings}\n]}}'
     return result
 
