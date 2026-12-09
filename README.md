@@ -82,6 +82,10 @@ Deux types de `GrammalecteMessage` existent :
 
 ## Changelog
 
+### Version 1.5.2
+
+- Utilisation de Grammalecte v2.3.0
+
 ### Version 1.5.1
 
 - Correction du JSONDecodeError quand il n'y a pas d'erreur de grammaire (merci @isparnid)

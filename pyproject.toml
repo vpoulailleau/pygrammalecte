@@ -1,6 +1,6 @@
 [project]
 name = "pygrammalecte"
-version = "1.5.1"
+version = "1.5.2"
 description = "Grammalecte, le correcteur grammatical en Python"
 readme = "README.md"
 classifiers = [
