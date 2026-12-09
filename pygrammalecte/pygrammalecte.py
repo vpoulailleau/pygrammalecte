@@ -181,7 +181,7 @@ def _run_grammalecte(filepath: str) -> str:
 
 def _install_grammalecte():
     """Install grammalecte CLI."""
-    version = "2.1.1"
+    version = "2.3.0"
     tmpdirname = tempfile.mkdtemp(prefix="grammalecte_")
     tmpdirname = Path(tmpdirname)
     tmpdirname.mkdir(exist_ok=True)
