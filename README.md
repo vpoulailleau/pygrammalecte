@@ -82,6 +82,11 @@ Deux types de `GrammalecteMessage` existent :
 
 ## Changelog
 
+### Version 1.5.1
+
+- Correction du JSONDecodeError quand il n'y a pas d'erreur de grammaire (merci @isparnid)
+- Compatibilité Python 3.11 à 3.15
+
 ### Version 1.5.0
 
 - Amélioration du support de Windows
@@ -91,6 +96,7 @@ Deux types de `GrammalecteMessage` existent :
 - Passage à `uv`
 - Compatibilité Python 3.9 à 3.13
 - Utilisation de Grammalecte v2.1.1
+- Correction de l'URL de téléchargement de Grammalecte (merci @mothsART)
 
 ### Version v1.3.0
 

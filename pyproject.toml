@@ -1,18 +1,18 @@
 [project]
 name = "pygrammalecte"
-version = "1.5.0"
+version = "1.5.1"
 description = "Grammalecte, le correcteur grammatical en Python"
 readme = "README.md"
 classifiers = [
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Operating System :: OS Independent",
     # TODO: Add more
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 authors = [{ name = "Vincent Poulailleau", email = "vpoulailleau@gmail.com" }]
 keywords = ["grammalecte", "linter", "grammatical", "grammar-checker", "french"]
 license = "BSD-3-Clause"
@@ -34,7 +34,7 @@ packages = ["pygrammalecte"]
 legacy_tox_ini = """
 [tox]
 isolated_build = True
-envlist = py39, py310, py311, py312, py313
+envlist = py311, py312, py313, py314, py315
 
 [testenv]
 deps =
