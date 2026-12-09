@@ -1,10 +1,10 @@
 import pytest
 
 from pygrammalecte import (
-    grammalecte_text,
-    grammalecte_file,
     GrammalecteGrammarMessage,
     GrammalecteSpellingMessage,
+    grammalecte_file,
+    grammalecte_text,
 )
 
 _content = """\

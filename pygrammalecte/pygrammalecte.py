@@ -1,15 +1,14 @@
 """Grammalecte wrapper."""
 
-import io
 import json
 import os
 import subprocess
 import sys
 import sysconfig
 import tempfile
+from collections.abc import Generator
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Generator, List, Union
 from zipfile import ZipFile
 
 import requests
@@ -69,8 +68,8 @@ class GrammalecteGrammarMessage(GrammalecteMessage):
     """Grammar error message."""
 
     url: str
-    color: List[int]
-    suggestions: List[str]
+    color: list[int]
+    suggestions: list[str]
     message: str
     rule: str
     type: str
@@ -111,7 +110,7 @@ def grammalecte_text(text: str) -> Generator[GrammalecteMessage, None, None]:
 
 
 def grammalecte_file(
-    filename: Union[str, Path],
+    filename: str | Path,
 ) -> Generator[GrammalecteMessage, None, None]:
     """Run grammalecte on a file given its path, generate messages."""
     stdout = '{"data":[]}'
@@ -153,8 +152,8 @@ def _run_grammalecte(filepath: str) -> str:
         raise exc
 
     # can be done only here, after the installation is properly done
-    from grammalecte.grammalecte_cli import generateParagraphFromFile
     import grammalecte
+    from grammalecte.grammalecte_cli import generateParagraphFromFile
 
     # inspired from grammalecte-cli.py, keep the bad naming convention
     # to ease further maintainance
