@@ -193,15 +193,13 @@ def _install_grammalecte():
     zip_file.write_bytes(download_request.content)
     with ZipFile(zip_file, "r") as zip_obj:
         zip_obj.extractall(tmpdirname / f"Grammalecte-fr-v{version}")
-    subprocess.check_call(
-        [
-            sys.executable,
-            "-m",
-            "pip",
-            "install",
-            str(tmpdirname / f"Grammalecte-fr-v{version}"),
-        ]
-    )
+    subprocess.check_call([
+        sys.executable,
+        "-m",
+        "pip",
+        "install",
+        str(tmpdirname / f"Grammalecte-fr-v{version}"),
+    ])
 
     grammalecte_script = Path(sysconfig.get_paths()["scripts"]) / "grammalecte-cli.py"
     grammalecte_dir = Path(sysconfig.get_paths()["purelib"]) / "grammalecte"

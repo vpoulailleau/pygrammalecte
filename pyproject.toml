@@ -38,25 +38,25 @@ fix = true
 preview = true
 select = ["ALL"]
 ignore = [
-    "COM812",
-    "CPY001",
+    "missing-trailing-comma",
+    "missing-copyright-notice",
     "TD",     # allow todo while in dev
-    "FIX002", # allow todo while in dev,
-    "RUF105", # use noqa instead of ruff comments
+    "line-contains-todo", # allow todo while in dev,
+    "noqa-comments", # use noqa instead of ruff comments
 ]
 fixable = ["ALL"]
 unfixable = []
 
 [tool.ruff.lint.extend-per-file-ignores]
 "**/tests/**/*.py" = [
-    "S101",    # asserts allowed in tests...
+    "assert",    # asserts allowed in tests...
     "ARG",     # Unused function args -> fixtures nevertheless are functionally relevant...
     "FBT",     # Don't care about booleans as positional arguments in tests, e.g. via @pytest.mark.parametrize()
-    "PLR2004", # Magic value used in comparison, ...
-    "INP001",  #  Add an `__init__.py`
-    "T201",    # Print statements allowed in tests for debugging purposes, and often left in place for future debugging needs
+    "magic-value-comparison", # Magic value used in comparison, ...
+    "implicit-namespace-package",  #  Add an `__init__.py`
+    "print",    # Print statements allowed in tests for debugging purposes, and often left in place for future debugging needs
     "D",       # Docstrings are often not relevant in tests, and can be a burden to maintain, especially for simple test functions.
-    "PLR6301", # Methods could be static, but it's a mock
+    "no-self-use", # Methods could be static, but it's a mock
 ]
 "*/migrations/*.py" = ["ALL"]
 

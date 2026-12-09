@@ -1,7 +1,15 @@
 from .pygrammalecte import (
-    GrammalecteGrammarMessage,
-    GrammalecteMessage,
-    GrammalecteSpellingMessage,
-    grammalecte_file,
-    grammalecte_text,
+    GrammalecteGrammarMessage as GrammalecteGrammarMessage,
+)
+from .pygrammalecte import (
+    GrammalecteMessage as GrammalecteMessage,
+)
+from .pygrammalecte import (
+    GrammalecteSpellingMessage as GrammalecteSpellingMessage,
+)
+from .pygrammalecte import (
+    grammalecte_file as grammalecte_file,
+)
+from .pygrammalecte import (
+    grammalecte_text as grammalecte_text,
 )
